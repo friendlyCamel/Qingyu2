@@ -1,0 +1,69 @@
+% !TEX TS-program = XeLaTeX
+% !TEX encoding = UTF-8 Unicode
+\documentclass[UTF8, fontset=fandol, zihao=-4]{ctexart}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage{xcolor,caption}
+\definecolor{pine}{HTML}{12655F}
+\captionsetup{font=small,labelfont={bf,color=pine}}
+\ctexset{section={format=\large\bfseries\color{pine},
+  beforeskip=1.1em,afterskip=0.45em}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\pagestyle{empty}
+
+\begin{document}
+
+% 修改下面的标题，按 Command + R 查看效果。下方注释可固定专业词的英文译法。
+% !EN 简谐振动的一个周期 = One Cycle of Simple Harmonic Motion
+% !EN 位移与时间 = Displacement and Time
+% !EN 五个时刻的位置 = Position at Five Points in Time
+% !EN 位移 = Displacement
+% !EN 时间 = Time
+% !EN 振幅 = Amplitude
+% !EN 周期 = Period
+% !EN 振子从静止开始运动。 = The oscillator is released from rest.
+% !EN 如图 = As Figure
+% !EN 所示，振子两次经过平衡位置，运动方向相反。 = shows, the oscillator crosses the equilibrium position twice, once in each direction.
+% !EN 一个周期内的位移曲线。圆点标出每秒的位置。 = Displacement over one cycle. Dots mark the position at one-second intervals.
+{\LARGE\bfseries 简谐振动的一个周期}\par
+{\large\color{pine} Physics Notebook \enspace / \enspace 01}\par
+\smallskip
+{\color{pine}\hrule}
+
+\section{位移与时间}
+振子从静止开始运动。\par
+振幅 $A=2\,\mathrm{cm}$\qquad 周期 $T=4\,\mathrm{s}$
+\begin{equation}
+  x(t) = A \cos\!\left(\frac{2\pi t}{T}\right).
+  \label{eq:motion}
+\end{equation}
+
+% 图片放在 figures 文件夹，可用工具栏的“图片”插入。
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.94\linewidth]{figures/wave.pdf}
+  \caption{一个周期内的位移曲线。圆点标出每秒的位置。}
+  \label{fig:wave}
+\end{figure}
+
+\section{五个时刻的位置}
+如图~\ref{fig:wave} 所示，振子两次经过平衡位置，运动方向相反。
+
+The crossings occur at $t=1\,\mathrm{s}$ and $t=3\,\mathrm{s}$.
+
+% 每列用 & 隔开，每行以 \\ 结束。
+\begin{table}[htbp]
+  \centering
+  \caption{由式~\eqref{eq:motion} 计算的位移}
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabular*}{0.94\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+    \toprule
+    时间 $t$ (s)   & 0 & 1 & 2 & 3 & 4 \\
+    \midrule
+    位移 $x$ (cm)  & 2 & 0 & $-2$ & 0 & 2 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\end{document}

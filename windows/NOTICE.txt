@@ -1,0 +1,33 @@
+晴雨二号  /  1.2.1
+中英文 LaTeX 编辑器 · Windows x64
+
+第三方软件与许可
+本程序随附下列独立组件。各自的许可、版权声明及更多信息位于安装目录的 licenses、*.dist-info 及 assets 文件夹。
+
+Python 3.11.9 · PSF License · LICENSE.txt
+https://www.python.org/downloads/release/python-3119/
+
+Qt 6.8.3 / PySide6 Essentials / Shiboken 6.8.3
+© The Qt Company Ltd. and other contributors. Used as unmodified shared libraries under LGPL v3. You may replace or relink them with compatible modified versions and reverse engineer for debugging such modifications. See licenses/LGPL3.txt and licenses/GPL3.txt.
+Source and build files for Qt Base and Qt for Python
+https://download.qt.io/archive/qt/6.8/6.8.3/submodules/
+https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.8.3-src/
+https://code.qt.io/cgit/pyside/pyside-setup.git/?h=v6.8.3
+
+Tectonic 0.17.0 · MIT · https://github.com/tectonic-typesetting/tectonic
+TeX Live 2025 runtime selection and fonts · assets/TeX-packages.txt
+https://www.tug.org/texlive/  ·  https://ctan.org/
+Fandol fonts by Clerk Ma and Jie Su · GPL with font exception · https://ctan.org/pkg/fandol
+LaTeX Project Public License · https://www.latex-project.org/lppl/
+PDFium / pypdfium2 4.30.0 · Apache 2.0 / BSD · pypdfium2-4.30.0.dist-info
+https://github.com/pypdfium2-team/pypdfium2
+
+OPUS-MT Chinese to English · Argos Translate zh_en 1.9 · CC BY 4.0
+Jörg Tiedemann and Santhosh Thottingal, OPUS-MT — Building open translation services for the World, EAMT 2020. The model and tokenizer from the Argos package are redistributed unchanged. See assets/en/README.md.
+https://argos-net.com/v1/translate-zh_en-1_9.argosmodel
+https://creativecommons.org/licenses/by/4.0/
+CTranslate2 4.6.0 · MIT · https://github.com/OpenNMT/CTranslate2
+SentencePiece 0.2.1 · Apache 2.0 · https://github.com/google/sentencepiece
+NumPy 1.26.4, PyYAML 6.0.2, setuptools 78.1.1 · see respective .dist-info notices.
+Microsoft Visual C++ runtime libraries · Microsoft Corporation
+NSIS 3.13 · licenses/NSIS.txt · https://nsis.sourceforge.io/

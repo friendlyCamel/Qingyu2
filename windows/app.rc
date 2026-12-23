@@ -1,0 +1,25 @@
+#pragma code_page(65001)
+#include <windows.h>
+1 ICON "qingyu.ico"
+1 VERSIONINFO
+FILEVERSION 1,2,1,0
+PRODUCTVERSION 1,2,1,0
+FILEOS 0x40004
+FILETYPE 1
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "080404b0"
+  BEGIN
+   VALUE "FileDescription", "晴雨二号 · LaTeX 编辑器\0"
+   VALUE "ProductName", "晴雨二号\0"
+   VALUE "FileVersion", "1.2.1\0"
+   VALUE "ProductVersion", "1.2.1\0"
+   VALUE "OriginalFilename", "晴雨二号.exe\0"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x804,1200
+ END
+END

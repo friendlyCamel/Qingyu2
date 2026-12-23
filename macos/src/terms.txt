@@ -1,0 +1,3 @@
+# 每行填写一组术语，删除行首的井号即可启用。
+# 简谐振动 = simple harmonic motion
+# 晴雨二号 = Qingyu Two

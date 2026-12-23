@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleExecutable</key><string>Qingyu2</string>
+    <key>CFBundleName</key><string>晴雨貳号</string>
+    <key>CFBundleDisplayName</key><string>晴雨貳号</string>
+    <key>CFBundleIconFile</key><string>Qingyu2.icns</string>
+    <key>CFBundleIdentifier</key><string>io.github.friendlyCamel.Qingyu2</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleVersion</key><string>4</string>
+    <key>CFBundleShortVersionString</key><string>1.2.1</string>
+    <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+    <key>CFBundleLocalizations</key><array><string>zh_CN</string><string>en</string></array>
+    <key>LSMinimumSystemVersion</key><string>13.0</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>NSRemovableVolumesUsageDescription</key><string>在所选磁盘上读写你的 LaTeX 文稿、插图和编译生成的 PDF。</string>
+    <key>CFBundleDocumentTypes</key>
+    <array><dict>
+        <key>CFBundleTypeExtensions</key><array><string>tex</string></array>
+        <key>CFBundleTypeName</key><string>LaTeX 文稿</string>
+        <key>CFBundleTypeRole</key><string>Editor</string>
+        <key>LSHandlerRank</key><string>Alternate</string>
+    </dict></array>
+</dict>
+</plist>

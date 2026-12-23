@@ -1,0 +1,23 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath}
+\definecolor{ink}{HTML}{284345}
+\definecolor{pine}{HTML}{116D65}
+\definecolor{mint}{HTML}{E5F4EF}
+\definecolor{grid}{HTML}{C9DAD7}
+\begin{document}
+\begin{tikzpicture}[x=3.45cm,y=0.91cm,font=\small,text=ink]
+  \fill[mint] (0,0) -- plot[domain=0:4,samples=145] (\x,{2*cos(90*\x)}) -- (4,0) -- cycle;
+  \foreach \y in {-2,-1,0,1,2}{
+    \draw[grid,thin] (0,\y) -- (4,\y);
+    \node[left=5pt] at (0,\y) {$\y$};}
+  \foreach \t in {0,1,2,3,4}{
+    \draw[grid,dashed,thin] (\t,-2) -- (\t,2);
+    \node[below=4pt] at (\t,-2) {$\t$};}
+  \draw[ink!70,line width=0.6pt] (0,0) -- (4,0);
+  \node[above right=3pt] at (-0.13,2.08) {$x\;(\mathrm{cm})$};
+  \node[below=3pt] at (2,-2.45) {$t\;(\mathrm{s})$};
+  \draw[pine,line width=1.75pt] plot[domain=0:4,samples=145] (\x,{2*cos(90*\x)});
+  \foreach \t in {0,1,2,3,4}
+    \filldraw[fill=pine,draw=white,line width=1.3pt] (\t,{2*cos(90*\t)}) circle[radius=3.7pt];
+\end{tikzpicture}
+\end{document}
