@@ -3,6 +3,10 @@
 !/.gitignore
 !/README.md
 !/LICENSE
+!/mcp/
+!/mcp/tools.json
+!/mcp/test_client.py
+!/docs/agents.md
 !/docs/
 !/docs/index.html
 !/docs/demo.mp4

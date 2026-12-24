@@ -41,7 +41,7 @@ if testing:
     check=report/'check.log'
     def record(value):
         with check.open('a',encoding='utf-8') as f:f.write(value+'\n')
-    check.write_text('晴雨二号 1.2.1\n',encoding='utf-8')
+    check.write_text('晴雨二号 1.3.0\n',encoding='utf-8')
     with tempfile.TemporaryDirectory(dir=report) as td:
         core.DATA=Path(td)
         core.TERMS=core.DATA/'terms.txt'
@@ -50,6 +50,9 @@ if testing:
         app.processEvents()
         assert ui.raw and ui.editor.toPlainText() and ui.pages
         record('GUI + PDF preview OK')
+        from agent_check import verify
+        verify(ui,app)
+        record('MCP IPC, consent, selection, rejection, undo, expiration, conflict and document switch OK')
         src=ui.path.with_name("测试 文稿.tex")
         text=ui.editor.toPlainText().replace(r'\end{document}',r'\input{章节}'+'\n'+r'\end{document}')
         core.write(src,text)

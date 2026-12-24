@@ -8,8 +8,8 @@
     <key>CFBundleIconFile</key><string>Qingyu2.icns</string>
     <key>CFBundleIdentifier</key><string>io.github.friendlyCamel.Qingyu2</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleVersion</key><string>4</string>
-    <key>CFBundleShortVersionString</key><string>1.2.1</string>
+    <key>CFBundleVersion</key><string>5</string>
+    <key>CFBundleShortVersionString</key><string>1.3.0</string>
     <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
     <key>CFBundleLocalizations</key><array><string>zh_CN</string><string>en</string></array>
     <key>LSMinimumSystemVersion</key><string>13.0</string>

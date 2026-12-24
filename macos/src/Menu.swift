@@ -77,6 +77,13 @@ extension Desk {
         menuItem(v,"预览适合页宽"){ self.widthZoom() }
         menuItem(v,"预览适合整页"){ self.wholePage() }
         menuItem(v,"切换全屏","f",flags:[.control,.command]){ self.window.toggleFullScreen(nil) }
+        let ai=group("AI 协作")
+        menuItem(ai,"连接与审阅…","k",flags:[.command,.shift]){ self.collaboration.panel() }
+        menuItem(ai,"停止共享"){ self.collaboration.reset();self.status("共享已关闭") }
+        ai.addItem(.separator())
+        menuItem(ai,"复制 Codex 连接命令"){ self.collaboration.copyConfig(1) }
+        menuItem(ai,"复制 Claude Code 连接命令"){ self.collaboration.copyConfig(2) }
+        menuItem(ai,"复制通用 MCP 配置"){ self.collaboration.copyConfig(3) }
         let help = group("帮助")
         menuItem(help,"使用说明"){ self.readGuide() }
         menuItem(help,"打开中英文示例"){ self.openURL(example) }

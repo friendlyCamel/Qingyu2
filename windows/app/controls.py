@@ -31,6 +31,10 @@ class Numbers(QWidget):
 
 class Editor(QPlainTextEdit):
     media=Signal(object)
+    composing=False
+    def inputMethodEvent(self,event):
+        self.composing=bool(event.preeditString())
+        super().inputMethodEvent(event)
     def __init__(self):
         super().__init__()
         font=QFont('Consolas',12)

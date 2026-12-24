@@ -23,6 +23,8 @@ final class Desk: NSObject, NSApplicationDelegate, NSTextViewDelegate, NSWindowD
     let run = Tool("编译  ⌘R","play.fill","保存源码并生成 PDF  ⌘R",primary:true,width:108) { _ in }
     let fit = Tool("","arrow.left.and.right","适合页宽",small:true) { _ in }
     let info = Tool("日志","text.alignleft","查看编译日志",small:true) { _ in }
+    let agent = Tool("AI 协作","person.2","管理本机 MCP 协作",small:true,width:100) { _ in }
+    lazy var collaboration=Collaboration(self)
     var file: URL?
     var pendingOpen: URL?
     var saved = Data()
@@ -48,6 +50,7 @@ final class Desk: NSObject, NSApplicationDelegate, NSTextViewDelegate, NSWindowD
         makeMenus()
         beforeStart = false
         if isTest { testApp(self); return }
+        collaboration.start()
         history = (try? JSONDecoder().decode([String].self,from: Data(contentsOf:historyURL))) ?? []
         let last = history.compactMap { historyFile($0) }.first { $0.exists }
         if let u = pendingOpen ?? last, u.exists { load(u) }
@@ -61,6 +64,7 @@ final class Desk: NSObject, NSApplicationDelegate, NSTextViewDelegate, NSWindowD
         showWindow()
         if file == nil { new() }
     }
+    func applicationWillTerminate(_ notification:Notification) { collaboration.stop() }
     func showWindow() {
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps:true)
@@ -172,10 +176,11 @@ final class Desk: NSObject, NSApplicationDelegate, NSTextViewDelegate, NSWindowD
         vertical(right,[rightBar,pdf])
         divider.addArrangedSubview(left)
         divider.addArrangedSubview(right)
+        agent.handler = { [weak self] _ in self?.collaboration.panel() }
         info.handler = { [weak self] _ in self?.showLog() }
         message.setContentCompressionResistancePriority(.defaultLow,for:.horizontal)
         let status = bar([cursor,rule(),label("UTF-8",color:muted),rule(),label("XeLaTeX",color:muted),
-            space(),message,info,rule(),Tool("文稿位置","folder","在访达中显示当前文稿",small:true){[weak self] _ in self?.reveal()}],
+            space(),message,agent,info,rule(),Tool("文稿位置","folder","在访达中显示当前文稿",small:true){[weak self] _ in self?.reveal()}],
             height:33,gap:12,pad:16,color:tint,bottom:false)
         vertical(window.contentView!,[strip,divider,status])
         window.contentView!.layoutSubtreeIfNeeded()

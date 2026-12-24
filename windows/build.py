@@ -35,7 +35,7 @@ for f in archives:
   for n in z.namelist():
    if n.endswith(('/', '.pyc')) or '__pycache__' in n:continue
    if n.startswith("PySide6/"):
-    if not (n.startswith(("PySide6/support/","PySide6/plugins/styles/")) or n in ['PySide6/'+b for b in ('__init__.py _config.py _git_pyside_version.py QtCore.pyd QtGui.pyd QtWidgets.pyd Qt6Core.dll Qt6Gui.dll Qt6Widgets.dll pyside6.abi3.dll plugins/platforms/qwindows.dll plugins/platforms/qoffscreen.dll plugins/imageformats/qico.dll plugins/imageformats/qjpeg.dll plugins/imageformats/qgif.dll plugins/imageformats/qwebp.dll translations/qtbase_zh_CN.qm').split()]):continue
+    if not (n.startswith(("PySide6/support/","PySide6/plugins/styles/")) or n in ['PySide6/'+b for b in ('__init__.py _config.py _git_pyside_version.py QtCore.pyd QtNetwork.pyd Qt6Network.dll QtGui.pyd QtWidgets.pyd Qt6Core.dll Qt6Gui.dll Qt6Widgets.dll pyside6.abi3.dll plugins/platforms/qwindows.dll plugins/platforms/qoffscreen.dll plugins/imageformats/qico.dll plugins/imageformats/qjpeg.dll plugins/imageformats/qgif.dll plugins/imageformats/qwebp.dll translations/qtbase_zh_CN.qm').split()]):continue
    if n.startswith('msvc_runtime') and '.dist-info' not in n:
     if '/Scripts/' in n and n.endswith('.dll'):(p/Path(n).name).write_bytes(z.read(n))
     continue
@@ -45,7 +45,8 @@ for f in archives:
 
 for name in ["NOTICE.txt","guide.txt","../LICENSE"]:shutil.copy(name,p)
 shutil.copytree("licenses",p/"licenses")
-for file in ["main.py","controls.py","window.py","core.py"]:
+shutil.copy("../mcp/tools.json",p)
+for file in ["main.py","controls.py","window.py","core.py","collaboration.py","mcp_bridge.py","agent_check.py"]:
     (p/"app").mkdir(exist_ok=True)
     shutil.copy(Path("app")/file,p/"app")
 tl=Path(subprocess.check_output(["kpsewhich","-var-value=TEXMFROOT"],text=True).strip())

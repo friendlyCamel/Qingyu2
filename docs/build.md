@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [发行版与使用说明](guide.md) · [许可证](../LICENSE)
 
-在干净目录中克隆。构建和测试仅使用仓库提供的模板，不需要访问个人文稿。
+构建 1.3.0 协作版请使用对应源码包或本地分支，并确保根目录包含 `mcp/tools.json`。以下克隆命令获取已公开的版本。构建和测试使用仓库提供的模板，无需访问个人文稿。
 
 ```sh
 git clone https://github.com/friendlyCamel/Qingyu2.git
@@ -43,6 +43,19 @@ python windows/build.py
 $program = "$env:LOCALAPPDATA\Programs\Qingyu2\晴雨二号.exe"
 Start-Process -FilePath $program -ArgumentList '--self-test' -Wait
 Get-Content "$env:LOCALAPPDATA\Qingyu2\check.log" -Encoding UTF8
+```
+
+## 协作测试
+
+两端自测均会用临时文稿和独立的本机通信地址验证授权、审阅、撤销和过期建议。还可从项目根目录执行以下命令，独立核对 stdio 握手、工具清单、参数检查和默认拒读。
+
+```sh
+python3 mcp/test_client.py macos/build/晴雨貳号.app/Contents/MacOS/Qingyu2 --mcp
+```
+
+```powershell
+$root = "$env:LOCALAPPDATA\Programs\Qingyu2"
+python mcp/test_client.py "$root\python.exe" -I -B "$root\app\mcp_bridge.py"
 ```
 
 ## 分发与贡献

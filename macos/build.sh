@@ -10,7 +10,7 @@ mkdir -p "$RES" "$APP/Contents/MacOS"
 swift -module-cache-path "$PWD/build/cache" icon.swift "$PWD/build/Qingyu2.iconset"
 iconutil -c icns -o build/Qingyu2.icns build/Qingyu2.iconset
 (cd build/figure && xelatex -no-shell-escape -halt-on-error -interaction=batchmode ../../src/wave.tex)
-cp build/Qingyu2.icns build/figure/wave.pdf src/{blank.tex,example.tex,terms.txt,guide.txt} ../LICENSE "$RES/"
+cp build/Qingyu2.icns build/figure/wave.pdf src/{blank.tex,example.tex,terms.txt,guide.txt} ../LICENSE ../mcp/tools.json "$RES/"
 cp src/Info.plist "$APP/Contents/"
 swiftc -swift-version 5 -target arm64-apple-macos13.0 -module-cache-path "$PWD/build/cache" \
     -framework PDFKit -framework AppKit -framework UniformTypeIdentifiers src/*.swift -o "$APP/Contents/MacOS/Qingyu2"

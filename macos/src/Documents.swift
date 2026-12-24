@@ -46,6 +46,7 @@ extension Desk {
         do {
             let bytes = try Data(contentsOf:u)
             guard var raw = String(data:bytes,encoding:.utf8) else { throw problem("请选择 UTF-8 编码的 .tex 源文件。") }
+            collaboration.reset()
             loading = true
             defer { loading = false }
             job = UUID()
@@ -200,6 +201,7 @@ extension Desk {
         let token = UUID()
         job = token
         let source = saved
+        collaboration.build="running"
         let translate = inEnglish
         let body = editor.string
         setRunning(true)
@@ -230,6 +232,7 @@ extension Desk {
             await MainActor.run { [weak self] in
                 guard let self = self, self.job == token else { return }
                 self.setRunning(false)
+                self.collaboration.build="idle"
                 if self.saved != source || self.changed || (try? Data(contentsOf:u)) != source || r.english?.current == false {
                     self.status("源码有新修改，等待重新编译")
                     if self.changed || self.saved != source || r.english?.current == false { self.schedule() }
@@ -240,6 +243,7 @@ extension Desk {
         }
     }
     func present(_ r:BuildResult,for u:URL) {
+        collaboration.build="failed"
         result = r
         info.symbol = r.error != nil ? "exclamationmark.triangle" : "text.alignleft"
         info.needsDisplay = true
@@ -248,6 +252,7 @@ extension Desk {
                 let out = r.english == nil ? u.pdf : u.englishPDF
                 try raw.write(to:out,options:.atomic)
                 lastPDFDate = modified(out)
+                collaboration.build="success"
                 if let version = r.english { lastEnglish = version }
                 setPreviewLanguage(r.english != nil)
                 show(doc,refresh:pdf.document != nil)
@@ -277,6 +282,7 @@ extension Desk {
         guard !loading else { return }
         changed = true
         status("尚未保存")
+        collaboration.changed()
         schedule()
     }
     func textViewDidChangeSelection(_ n:Notification) {

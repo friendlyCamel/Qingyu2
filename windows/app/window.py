@@ -1,5 +1,6 @@
 import os,sys,shutil,threading,uuid,traceback,json
 from controls import *
+from collaboration import Collaboration
 from core import DATA,ASSETS,ROOT,TERMS,write,compile_doc,pdfpath
 import pypdfium2 as pdf
 from contextlib import closing
@@ -41,6 +42,9 @@ class Window(QMainWindow):
         self.setMinimumSize(min(925,space.width()-20),min(570,space.height()-55))
         self.resize(min(1360,space.width()-28),min(890,space.height()-65))
         self.editor=Editor()
+        self.agent=button('AI 协作',lambda:self.collaboration.panel(),'tiny')
+        self.agent.setMinimumWidth(94)
+        self.collaboration=Collaboration(self)
         self.editor.setFocusPolicy(Qt.StrongFocus)
         self.editor.media.connect(self.insert_image)
         self.editor.cursorPositionChanged.connect(self.update_pos)
@@ -96,7 +100,7 @@ class Window(QMainWindow):
         self.status=QLabel()
         self.pos=QLabel()
         self.statusBar().addWidget(self.status,1)
-        for w in (self.pos,button('日志',self.logs,'tiny'),button('文稿位置',self.reveal,'tiny'),button('帮助',self.help,'tiny')):
+        for w in (self.pos,self.agent,button('日志',self.logs,'tiny'),button('文稿位置',self.reveal,'tiny'),button('帮助',self.help,'tiny')):
             self.statusBar().addPermanentWidget(w)
         path=Path(self.config.get('last',''))
         if not self.test and len(sys.argv)>1 and sys.argv[1].lower().endswith('.tex'):path=Path(sys.argv[1])
@@ -106,6 +110,7 @@ class Window(QMainWindow):
             if not (sample/'main.tex').is_file():sample=self.demo_copy()
             if not self.load(sample/'main.tex'):self.load(self.demo_copy()/'main.tex')
         self.editor.setFocus()
+        if not self.test:self.collaboration.start()
     def demo_copy(self):
         folder=self.docs/('中英文示例-'+uuid.uuid4().hex[:5])
         shutil.copytree(ASSETS/'sample',folder)
@@ -135,9 +140,15 @@ class Window(QMainWindow):
         add(c,'查看英文源码',lambda:self.textdoc('上次编译的英文主文件',self.english_source or '开启中译英并编译后，可在这里复制英文 TeX。'))
         add(c,'中英术语表…',self.terms)
         add(c,'查看日志',self.logs,'Ctrl+Shift+L')
+        ai=self.menuBar().addMenu('AI 协作')
+        add(ai,'连接与审阅…',self.collaboration.panel,'Ctrl+Shift+K')
+        add(ai,'停止共享',self.collaboration.reset)
+        ai.addSeparator()
+        for index,title in enumerate(['复制 Codex 命令','复制 Claude Code 命令','复制 MCP JSON']):
+            add(ai,title,lambda i=index:self.collaboration.copy_config(i))
         h=self.menuBar().addMenu('帮助')
         add(h,'使用说明',self.help,'F1')
-        add(h,'关于晴雨二号',lambda:self.textdoc('晴雨二号  1.2.1',(ROOT/'NOTICE.txt').read_text(encoding='utf-8')))
+        add(h,'关于晴雨二号',lambda:self.textdoc('晴雨二号  1.3.0',(ROOT/'NOTICE.txt').read_text(encoding='utf-8')))
     def recent_files(self):
         self.recent.clear()
         for v in self.config.get('recent',[]):
@@ -177,14 +188,20 @@ class Window(QMainWindow):
         return action==QMessageBox.Discard or (action==QMessageBox.Save and self.save())
     def closeEvent(self,e):
         if not self.allowed():e.ignore()
-        else:self.timer.stop();e.accept()
+        else:self.timer.stop();self.collaboration.stop();e.accept()
     def load(self,path):
-        try:s=path.read_text(encoding='utf-8-sig')
+        try:
+            raw=path.read_bytes()
+            s=raw.decode('utf-8-sig').replace('\r\n','\n').replace('\r','\n')
         except (OSError,UnicodeError) as e:
             QMessageBox.warning(self,'无法打开 UTF-8 文稿',str(e));return False
         self.timer.stop()
         self.auto.setChecked(False)
+        self.collaboration.reset()
         self.path=path.resolve()
+        self.disk_bytes=raw
+        self.crlf=b'\r\n' in raw
+        self.bom=raw.startswith(b'\xef\xbb\xbf')
         self.editor.setPlainText(s)
         self.editor.document().setModified(False)
         self.title()
@@ -235,15 +252,28 @@ class Window(QMainWindow):
         self.load(folder/'main.tex')
         self.editor.find('从这里开始写作。')
         self.editor.setFocus()
+    def disk_current(self):
+        try:return self.path.read_bytes()==self.disk_bytes
+        except OSError:return False
     def save(self):
+        if not self.disk_current():
+            self.auto.setChecked(False)
+            self.collaboration.reset()
+            QMessageBox.warning(self,'外部文件发生变化','已停止保存和共享。请先复制需要保留的编辑内容，再重新打开磁盘上的文稿进行核对。')
+            return False
         try:
-            if self.editor.document().isModified() or not self.path.exists():
-                write(self.path,self.editor.toPlainText())
+            if self.editor.document().isModified():
+                text=self.editor.toPlainText()
+                if self.crlf:text=text.replace('\n','\r\n')
+                raw=text.encode('utf-8-sig' if self.bom else 'utf-8')
+                write(self.path,raw)
+                self.disk_bytes=raw
                 self.editor.document().setModified(False)
             self.say('源码已保存')
             return True
         except OSError as e:QMessageBox.warning(self,'无法保存',str(e));return False
     def edited(self):
+        self.collaboration.changed()
         if self.auto.isChecked():self.timer.start()
     def toggle_auto(self,on):
         if on:self.timer.start()
@@ -262,6 +292,9 @@ class Window(QMainWindow):
         else:self.compile()
     def compile(self):
         self.timer.stop()
+        if self.editor.composing:
+            if self.auto.isChecked():self.timer.start()
+            return
         if self.job:self.queue=True;return
         if not self.save():return
         self.run.setText('停止编译')
@@ -273,6 +306,7 @@ class Window(QMainWindow):
         job=self.job
         self.job=None
         self.run.setText('编译  Ctrl+R')
+        self.collaboration.build=('success' if job.result else 'failed') if job.text==self.editor.toPlainText() else 'idle'
         if job.result:
             raw,body,self.log=job.result
             if job.english:self.english_source=body

@@ -8,7 +8,7 @@ expected = {
     "Contents/" + name
     for name in ["Info.plist", "MacOS/Qingyu2", "_CodeSignature/CodeResources",
                  "Resources/Qingyu2.icns", "Resources/blank.tex", "Resources/example.tex",
-                 "Resources/wave.pdf", "Resources/terms.txt", "Resources/guide.txt", "Resources/LICENSE"]
+                 "Resources/wave.pdf", "Resources/terms.txt", "Resources/guide.txt", "Resources/LICENSE", "Resources/tools.json"]
 }
 actual = {str(file.relative_to(app)) for file in app.rglob("*") if file.is_file()}
 if actual != expected or any(path.is_symlink() for path in app.rglob("*")):
